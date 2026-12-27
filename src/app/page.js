@@ -8,53 +8,88 @@ import Location from "@/components/Location";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ScrollReveal from "@/components/ScrollReveal";
-import {
-  SERVICES_ALIVIO,
-  SERVICES_HEAD_SPA,
-  SERVICES_RELAX,
-} from "@/data/siteData";
+import { PROFISSIONAL_FALLBACK, SITE_URL, SUBTITULOS_CATEGORIA } from "@/data/siteData";
+import { AGENDAMENTO_URL, agruparPorCategoria, getProfissional, getServicos } from "@/lib/api";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [profissionalApi, servicos] = await Promise.all([getProfissional(), getServicos()]);
+  const profissional = { ...PROFISSIONAL_FALLBACK, ...(profissionalApi || {}) };
+  const categorias = agruparPorCategoria(servicos);
+  const apiForaDoAr = !profissionalApi && servicos.length === 0;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    name: `${profissional.nome_profissional} — Massoterapia`,
+    description:
+      "Massagem relaxante, ventosaterapia, liberação miofascial, quiropraxia e Head Spa no Horto, em Teresina-PI. Atendimento com hora marcada pelo sistema de agendamento online.",
+    slogan: "Desacelere. Seu corpo merece.",
+    url: SITE_URL,
+    image: profissional.foto_url,
+    telephone: profissional.whatsapp_contato,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: profissional.endereco,
+      addressLocality: "Teresina",
+      addressRegion: "PI",
+      addressCountry: "BR",
+    },
+    sameAs: [profissional.instagram_url].filter(Boolean),
+    hasMap: profissional.google_maps_url,
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: AGENDAMENTO_URL,
+      name: "Agendar horário",
+    },
+    makesOffer: servicos.map((s) => ({
+      "@type": "Offer",
+      price: s.preco,
+      priceCurrency: "BRL",
+      itemOffered: { "@type": "Service", name: s.nome, description: s.descricao },
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ScrollReveal />
       <Header />
       <main id="inicio">
         <Hero />
-        <Objectives />
-        <ServiceSection
-          id="servicos"
-          tituloId="titulo-relaxar"
-          titulo="Para relaxar"
-          subtitulo="Preço e duração na frente, sem surpresa."
-          servicos={SERVICES_RELAX}
-        />
-        <ServiceSection
-          id="alivio"
-          tituloId="titulo-alivio"
-          titulo="Alívio de tensões"
-          subtitulo="Força com técnica, para o corpo voltar a se mover bem."
-          servicos={SERVICES_ALIVIO}
-        />
-        <ServiceSection
-          id="head-spa"
-          tituloId="titulo-head-spa"
-          titulo="Ritual Head Spa"
-          subtitulo="Uma pausa para a cabeça — e para o corpo inteiro."
-          servicos={SERVICES_HEAD_SPA}
-          doisColunas
-          mostrarCatalogo
-        />
+        <Objectives categorias={categorias} />
+        {categorias.map(({ categoria, servicos: lista }, i) => (
+          <ServiceSection
+            key={categoria.slug}
+            id={i === 0 ? "servicos" : categoria.slug}
+            tituloId={`titulo-${categoria.slug}`}
+            titulo={categoria.nome}
+            subtitulo={SUBTITULOS_CATEGORIA[categoria.slug]}
+            categoriaSlug={categoria.slug}
+            servicos={lista}
+          />
+        ))}
+        {servicos.length === 0 && (
+          <section className="secao" id="servicos" aria-labelledby="titulo-servicos">
+            <div className="container">
+              <p className="rotulo revela">Serviços</p>
+              <h2 className="titulo-secao revela" id="titulo-servicos">Agende seu horário</h2>
+              <p className="secao-apoio revela">
+                {apiForaDoAr
+                  ? "A lista de serviços está temporariamente indisponível aqui, mas o agendamento segue aberto."
+                  : "Confira os serviços e horários disponíveis no sistema de agendamento."}
+              </p>
+              <a className="botao" href={AGENDAMENTO_URL}>Agendar horário</a>
+            </div>
+          </section>
+        )}
         <HowItWorks />
-        <About />
-        <Location />
+        <About profissional={profissional} />
+        <Location profissional={profissional} />
         <FAQ />
         <FinalCTA />
       </main>
-      <Footer />
-      <FloatingWhatsApp />
+      <Footer profissional={profissional} />
     </>
   );
 }

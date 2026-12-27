@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { buildWhatsAppUrl } from "@/data/siteData";
+import { AGENDAMENTO_URL } from "@/lib/api";
 
 export default function Hero() {
   const videoRef = useRef(null);
@@ -70,9 +70,9 @@ export default function Hero() {
           playsInline
           preload="auto"
           disablePictureInPicture
-          poster="/pacote-assets/imagens/hero-massagem.jpg"
+          poster="/pacotes-assets/imagens/hero-massagem.jpg"
         >
-          <source src="/pacote-assets/imagens/hero-massagem.mp4" type="video/mp4" />
+          <source src="/pacotes-assets/imagens/hero-massagem.mp4" type="video/mp4" />
         </video>
       </div>
       <div className="hero-veu" aria-hidden="true"></div>
@@ -102,14 +102,12 @@ export default function Hero() {
         <a
           className="botao botao--grande entra"
           style={{ "--atraso": "290ms" }}
-          href={buildWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={AGENDAMENTO_URL}
         >
-          Agendar pelo WhatsApp
+          Agendar horário
         </a>
         <p className="hero-horario entra" style={{ "--atraso": "360ms" }}>
-          Seg–Sáb 8h–19h&nbsp;&nbsp;•&nbsp;&nbsp;Dom 9h–14h&nbsp;&nbsp;•&nbsp;&nbsp;Horto
+          Horto, Teresina&nbsp;&nbsp;•&nbsp;&nbsp;Hora marcada
         </p>
       </div>
     </section>

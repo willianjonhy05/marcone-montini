@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { buildWhatsAppUrl } from "@/data/siteData";
+import { AGENDAMENTO_URL } from "@/lib/api";
 
 export default function Header() {
   const [rolou, setRolou] = useState(false);
@@ -54,7 +54,7 @@ export default function Header() {
     <header className={`cabecalho${rolou ? " rolou" : ""}`} id="cabecalho">
       <a className="marca" href="#inicio" aria-label="Marcone Montini — voltar ao início">
         <img
-          src="/pacote-assets/logo/logo-monograma-transparente.png"
+          src="/pacotes-assets/logo/logo-monograma-transparente.png"
           alt=""
           width={48}
           height={48}
@@ -90,12 +90,10 @@ export default function Header() {
         <a href="#onde" onClick={fecharMenu}>Onde fica</a>
         <a
           className="menu-agendar"
-          href={buildWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={AGENDAMENTO_URL}
           onClick={fecharMenu}
         >
-          Agendar pelo WhatsApp
+          Agendar horário
         </a>
       </nav>
     </header>

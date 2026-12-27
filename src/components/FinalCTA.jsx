@@ -1,4 +1,4 @@
-import { buildWhatsAppUrl } from "@/data/siteData";
+import { AGENDAMENTO_URL } from "@/lib/api";
 
 export default function FinalCTA() {
   return (
@@ -16,11 +16,9 @@ export default function FinalCTA() {
         </h2>
         <a
           className="botao botao--grande revela"
-          href={buildWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={AGENDAMENTO_URL}
         >
-          Agendar pelo WhatsApp
+          Agendar horário
         </a>
       </div>
     </section>
