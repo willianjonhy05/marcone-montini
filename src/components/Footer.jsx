@@ -1,38 +1,51 @@
 export default function Footer({ profissional }) {
-  const anoAtual = new Date().getFullYear();
   const nome = profissional.nome_profissional || "Marcone Montini";
+  const endereco =
+    profissional.endereco || "Av. Dom Severino, 3116-A, Horto, Teresina/PI";
+
   return (
     <footer className="rodape">
-      <div className="container rodape-grade">
-        <img
-          className="rodape-logo"
-          src="/pacotes-assets/logo/logo-assinatura-transparente.png"
-          alt={`${nome} — Massoterapia. Desacelere. Seu corpo merece.`}
-          width={1800}
-          height={460}
-          loading="lazy"
+      <svg
+        className="onda"
+        viewBox="0 0 560 56"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        fill="none"
+        stroke="#c6a15b"
+        strokeWidth="1.4"
+      >
+        <path
+          fill="none"
+          d="M0 34 C 90 10, 180 52, 280 30 S 470 8, 560 32"
         />
-        <nav className="rodape-links" aria-label="Contato">
-          {profissional.instagram_url && (
-            <a href={profissional.instagram_url} target="_blank" rel="noopener noreferrer">
-              {profissional.instagram_arroba}
-            </a>
-          )}
-          {profissional.whatsapp_link && (
-            <a href={profissional.whatsapp_link} target="_blank" rel="noopener noreferrer">
-              {profissional.whatsapp_contato}
-            </a>
-          )}
-          {profissional.endereco && <span>{profissional.endereco}</span>}
-        </nav>
-        <p className="rodape-credito">© {anoAtual} {nome}. Todos os direitos reservados.</p>
-        <p className="rodape-desenvolvimento">
-          Desenvolvido por{" "}
-          <a href="https://primeiraclasse.dev.br" target="_blank" rel="noopener noreferrer">
-            Primeira Classe Desenvolvimento de Sistemas
-          </a>
-        </p>
-      </div>
+        <path
+          fill="none"
+          d="M0 42 C 90 20, 180 58, 280 38 S 470 18, 560 40"
+        />
+        <path
+          fill="none"
+          d="M0 26 C 90 4, 180 44, 280 22 S 470 0, 560 24"
+        />
+      </svg>
+      <p className="assinatura">Desacelere. Seu corpo merece.</p>
+      <p>
+        {nome} · {endereco}
+      </p>
+      <p>
+        <a href="https://agendamentos.marconemontini.com.br/privacidade/">
+          Política de Privacidade
+        </a>{" "}
+        ·{" "}
+        <a href="https://agendamentos.marconemontini.com.br/termos/">
+          Termos de Uso
+        </a>
+      </p>
+      <p>
+        Desenvolvido por{" "}
+        <a href="https://primeiraclasse.dev.br" rel="noopener">
+          Primeira Classe Desenvolvimento de Sistemas
+        </a>
+      </p>
     </footer>
   );
 }
