@@ -1,69 +1,60 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import Objectives from "@/components/Objectives";
+import ServiceSection from "@/components/ServiceSection";
+import HowItWorks from "@/components/HowItWorks";
+import About from "@/components/About";
+import Location from "@/components/Location";
+import FAQ from "@/components/FAQ";
+import FinalCTA from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import ScrollReveal from "@/components/ScrollReveal";
+import {
+  SERVICES_ALIVIO,
+  SERVICES_HEAD_SPA,
+  SERVICES_RELAX,
+} from "@/data/siteData";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <ScrollReveal />
+      <Header />
+      <main id="inicio">
+        <Hero />
+        <Objectives />
+        <ServiceSection
+          id="servicos"
+          tituloId="titulo-relaxar"
+          titulo="Para relaxar"
+          subtitulo="Preço e duração na frente, sem surpresa."
+          servicos={SERVICES_RELAX}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <ServiceSection
+          id="alivio"
+          tituloId="titulo-alivio"
+          titulo="Alívio de tensões"
+          subtitulo="Força com técnica, para o corpo voltar a se mover bem."
+          servicos={SERVICES_ALIVIO}
+        />
+        <ServiceSection
+          id="head-spa"
+          tituloId="titulo-head-spa"
+          titulo="Ritual Head Spa"
+          subtitulo="Uma pausa para a cabeça — e para o corpo inteiro."
+          servicos={SERVICES_HEAD_SPA}
+          doisColunas
+          mostrarCatalogo
+        />
+        <HowItWorks />
+        <About />
+        <Location />
+        <FAQ />
+        <FinalCTA />
       </main>
-    </div>
+      <Footer />
+      <FloatingWhatsApp />
+    </>
   );
 }

@@ -1,0 +1,31 @@
+PACOTE DE ASSETS — MARCONE MONTINI (identidade "força e cuidado")
+Gerado em 25/12/2026 pela Primeira Classe.
+
+logo/
+  logo-monograma-transparente.png   MM entrelaçado, fundo transparente (1024px)
+  logo-monograma-fundo-grafite.png  idem, sobre grafite #262425
+  logo-avatar-instagram.png         avatar 1080x1080 pronto para o perfil
+  logo-assinatura-transparente.png  monograma + nome + assinatura (1800px)
+  logo-assinatura-fundo-grafite.png idem, sobre grafite
+
+favicon/
+  favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png,
+  android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest
+
+imagens/
+  hero-massagem.jpg            foto principal do hero
+  sobre-ventosaterapia.jpg     seção "Sobre" (provisória: trocar por foto dele)
+  servico-relaxante.jpg        cards de relaxantes
+  servico-ventosa-relaxante.jpg
+  servico-quiropraxia.jpg      cards de alívio de tensões
+  servico-drenagem.jpg
+  servico-thai.jpg
+  servico-head-spa.jpg         cards de Head Spa
+  og-image.jpg                 compartilhamento (WhatsApp/Facebook), 1200x630
+
+referencia/
+  prancha-identidade-visual.png e as 4 telas do esboço da landing page
+  (só referência visual, não entram no site).
+
+ATENÇÃO: as fotos de imagens/ foram recortadas do catálogo que o Marcone
+enviou. Confirmar origem e autorização de uso antes de publicar.
