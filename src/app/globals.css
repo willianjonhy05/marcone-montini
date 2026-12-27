@@ -47,6 +47,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -94,7 +96,9 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.95rem 2rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.95rem clamp(1.25rem, 5vw, 2rem);
   border: 1px solid var(--dourado);
   border-radius: var(--raio-botao);
   background: var(--dourado);
@@ -102,8 +106,11 @@ a {
   font-family: var(--fonte-texto);
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.3;
   letter-spacing: 0.04em;
+  text-align: center;
   text-decoration: none;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: transform var(--dur-toque) var(--ease-out),
               background-color var(--dur-ui) ease,
@@ -115,14 +122,14 @@ a {
 }
 
 .botao--grande {
-  padding: 1.1rem 2.6rem;
+  padding: 1.1rem clamp(1.5rem, 5vw, 2.6rem);
   font-size: 1.05rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .botao--pequeno {
-  padding: 0.6rem 1.5rem;
+  padding: 0.6rem clamp(1rem, 3vw, 1.5rem);
   font-size: 0.92rem;
 }
 
@@ -151,7 +158,8 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem clamp(1.25rem, 5vw, 3rem);
+  max-width: 100%;
+  padding: 0.8rem clamp(1rem, 3.5vw, 3rem);
   background: rgba(38, 36, 37, 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
@@ -168,7 +176,8 @@ a {
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: clamp(0.55rem, 1.5vw, 0.85rem);
+  min-width: 0;
   text-decoration: none;
   transition: transform var(--dur-toque) var(--ease-out);
 }
@@ -178,13 +187,16 @@ a {
 }
 
 .marca img {
-  width: 48px;
-  height: 48px;
+  flex: none;
+  width: clamp(40px, 10vw, 48px);
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .marca-texto {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.25;
 }
 
@@ -194,6 +206,7 @@ a {
   font-size: 1.05rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .marca-texto small {
@@ -213,9 +226,26 @@ a {
   }
 }
 
+@media (max-width: 380px) {
+  .cabecalho {
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .marca {
+    gap: 0.55rem;
+  }
+
+  .marca-texto strong {
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
+  }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
@@ -268,13 +298,14 @@ a {
   top: 5.5rem;
   right: -4rem;
   width: min(560px, 90vw);
-  height: 112px;
+  height: clamp(72px, 20vw, 112px);
 }
 
 .hero-conteudo {
-  width: min(1140px, 100% - 3rem);
+  width: min(1140px, 100% - clamp(2rem, 6vw, 3rem));
   margin-inline: auto;
   padding: 7.5rem 0 2.5rem;
+  padding: clamp(5.75rem, 14svh, 7.5rem) 0 clamp(1.75rem, 5vw, 2.5rem);
 }
 
 .hero-linha {
@@ -290,24 +321,26 @@ a {
   margin: 0;
   font-family: var(--fonte-titulo);
   font-weight: 500;
-  font-size: clamp(3.2rem, 11vw, 6.8rem);
+  font-size: clamp(1.9rem, 11vw, 6.8rem);
   line-height: 1.02;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .hero-assinatura {
   margin: 0.4rem 0 0;
   font-family: var(--fonte-assinatura);
   font-style: italic;
-  font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+  font-size: clamp(1.7rem, 5.5vw, 3.1rem);
   line-height: 1.15;
   color: var(--marfim);
 }
 
 .hero-apoio {
-  margin: 1.6rem 0 2.2rem;
-  font-size: 1.12rem;
+  margin: clamp(1.1rem, 3vw, 1.6rem) 0 clamp(1.6rem, 4vw, 2.2rem);
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  line-height: 1.6;
   color: rgba(243, 237, 227, 0.92);
 }
 
@@ -357,6 +390,8 @@ a {
   line-height: 1.12;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .secao-apoio {
@@ -379,13 +414,16 @@ a {
   transform: translateY(0);
 }
 
-/* Imagem revelada com clip-path, de baixo para cima */
-.revela-imagem {
+/* Imagem revelada com clip-path, de baixo para cima.
+   O recorte fica na imagem (filho), não no elemento observado pelo
+   IntersectionObserver: clip-path no próprio alvo zera a área de
+   interseção no Chromium e o estado .visivel nunca é aplicado. */
+.revela-imagem img {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 900ms var(--ease-in-out);
 }
 
-.revela-imagem.visivel {
+.revela-imagem.visivel img {
   clip-path: inset(0 0 0 0);
 }
 
@@ -396,14 +434,20 @@ a {
 
 .objetivos-grade {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1rem);
   margin-top: 2.6rem;
+}
+
+@media (max-width: 359px) {
+  .objetivos-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (min-width: 900px) {
   .objetivos-grade {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -411,7 +455,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1.6rem 1.5rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 3.5vw, 1.6rem) clamp(1rem, 3.2vw, 1.5rem);
   border: 1px solid var(--linha);
   border-radius: var(--raio-card);
   background: var(--grafite-profundo);
@@ -448,6 +493,15 @@ a {
   font-size: 1.18rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .objetivo-nome {
+    font-size: clamp(0.9rem, 3.6vw, 1.05rem);
+    letter-spacing: 0.04em;
+  }
 }
 
 .objetivo-desc {
@@ -458,28 +512,33 @@ a {
 /* ---------- Cards de serviço ---------- */
 .cards {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.4rem);
   margin-top: 2.2rem;
+}
+
+.cards--dois {
+  max-width: 820px;
+  margin-inline: auto;
 }
 
 @media (min-width: 720px) {
   .cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .cards--dois {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 820px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .card {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--linha);
   border-radius: var(--raio-card);
@@ -522,15 +581,18 @@ a {
   margin: 0;
   font-family: var(--fonte-titulo);
   font-weight: 500;
-  font-size: 1.32rem;
+  font-size: clamp(1.08rem, 2.6vw, 1.32rem);
   line-height: 1.25;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .card-corpo p {
   margin: 0.6rem 0 0;
   color: rgba(243, 237, 227, 0.88);
+  overflow-wrap: break-word;
 }
 
 .card-rodape {
@@ -538,20 +600,23 @@ a {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: clamp(0.6rem, 2vw, 0.9rem);
   margin-top: 1.4rem;
 }
 
 .selo {
+  max-width: 100%;
   padding: 0.42rem 1.05rem;
   border-radius: var(--raio-botao);
   background: var(--dourado);
   color: var(--grafite);
   font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .card-agendar {
@@ -618,7 +683,8 @@ a {
 /* ---------- Como funciona ---------- */
 .passos {
   display: grid;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.4rem, 4vw, 2rem);
   margin: 3rem 0 0;
   padding: 0;
   list-style: none;
@@ -626,38 +692,45 @@ a {
 
 @media (min-width: 900px) {
   .passos {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .passo {
   display: flex;
-  gap: 1.3rem;
+  gap: clamp(0.9rem, 3vw, 1.3rem);
   align-items: flex-start;
+  min-width: 0;
+}
+
+.passo > div {
+  min-width: 0;
 }
 
 .passo-numero {
   flex: none;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: clamp(48px, 12vw, 60px);
+  height: clamp(48px, 12vw, 60px);
   border: 1px solid var(--dourado);
   border-radius: 50%;
   color: var(--dourado-claro);
   font-family: var(--fonte-titulo);
-  font-size: 1.5rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.5rem);
 }
 
 .passo h3 {
   margin: 0.35rem 0 0.3rem;
   font-size: 1.18rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .passo p {
   margin: 0;
   color: var(--cinza);
+  overflow-wrap: break-word;
 }
 
 /* ---------- Sobre ---------- */
@@ -668,18 +741,20 @@ a {
 
 .sobre-grade {
   display: grid;
-  gap: 2.8rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.8rem, 5vw, 2.8rem);
   align-items: center;
 }
 
 @media (min-width: 900px) {
   .sobre-grade {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 4rem);
   }
 }
 
 .sobre-foto {
+  min-width: 0;
   margin: 0;
   border-radius: var(--raio-card);
   overflow: hidden;
@@ -687,7 +762,10 @@ a {
 }
 
 .sobre-foto img {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center 22%;
@@ -695,66 +773,88 @@ a {
   outline-offset: -1px;
 }
 
+.sobre-texto {
+  min-width: 0;
+}
+
 .sobre-texto p:not(.rotulo):not(.sobre-assinatura) {
   margin: 1.4rem 0 0;
-  font-size: 1.14rem;
+  font-size: clamp(1rem, 2.2vw, 1.14rem);
   color: rgba(243, 237, 227, 0.92);
+  overflow-wrap: break-word;
 }
 
 .sobre-assinatura {
   margin: 1.2rem 0 2rem;
   font-family: var(--fonte-assinatura);
   font-style: italic;
-  font-size: 1.7rem;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
   color: var(--dourado-claro);
 }
 
 /* ---------- Onde e quando ---------- */
 .onde-grade {
   display: grid;
-  gap: 2.6rem;
-  margin-top: 2.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.8rem, 5vw, 2.6rem);
+  margin-top: clamp(1.6rem, 4vw, 2.2rem);
   align-items: stretch;
 }
 
 @media (min-width: 900px) {
   .onde-grade {
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   }
+}
+
+.onde-info {
+  min-width: 0;
 }
 
 .onde-endereco {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: clamp(1.12rem, 2.6vw, 1.3rem);
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .onde-horarios {
   margin: 1.2rem 0 0;
   color: var(--cinza);
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2.2vw, 1.1rem);
+  overflow-wrap: break-word;
 }
 
 .onde-botoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2.2rem;
+  gap: clamp(0.6rem, 2vw, 1rem);
+  margin-top: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+@media (max-width: 600px) {
+  .onde-botoes .botao {
+    flex: 1 1 100%;
+  }
 }
 
 .onde-mapa {
+  display: flex;
+  min-width: 0;
+  min-height: clamp(240px, 60vw, 340px);
   overflow: hidden;
   border: 1px solid var(--linha);
   border-radius: var(--raio-card);
-  min-height: 340px;
   box-shadow: var(--sombra-card);
 }
 
 .onde-mapa iframe {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 340px;
+  max-width: 100%;
+  height: auto;
+  flex: 1 1 auto;
+  min-height: clamp(240px, 60vw, 340px);
   border: 0;
   filter: grayscale(0.35) sepia(0.22) contrast(1.02);
 }
@@ -777,16 +877,19 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
   width: 100%;
-  padding: 1.45rem 0.2rem;
+  min-height: 44px;
+  padding: clamp(1.1rem, 3vw, 1.45rem) 0.2rem;
   border: 0;
   background: none;
   color: var(--marfim);
   font-family: var(--fonte-texto);
-  font-size: 1.14rem;
+  font-size: clamp(1rem, 2.2vw, 1.14rem);
   font-weight: 500;
+  line-height: 1.4;
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: color var(--dur-ui) ease;
 }
@@ -830,9 +933,10 @@ a {
 
 .faq-resposta p {
   margin: 0;
-  padding: 0 2.5rem 1.6rem 0.2rem;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem) clamp(1.25rem, 3vw, 1.6rem) 0.2rem;
   color: var(--cinza);
-  font-size: 1.05rem;
+  font-size: clamp(0.98rem, 1.8vw, 1.05rem);
+  overflow-wrap: break-word;
 }
 
 /* ---------- Chamada final ---------- */
@@ -850,18 +954,20 @@ a {
   right: -4rem;
   bottom: 1rem;
   width: min(560px, 90vw);
-  height: 112px;
+  height: clamp(72px, 20vw, 112px);
   opacity: 0.8;
 }
 
 .chamada-final h2 {
-  margin: 0 0 2.4rem;
+  margin: 0 0 clamp(1.75rem, 5vw, 2.4rem);
   font-family: var(--fonte-titulo);
   font-weight: 500;
   font-size: clamp(2.1rem, 6.5vw, 3.6rem);
   line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .chamada-final h2 em {
@@ -875,27 +981,40 @@ a {
 /* ---------- Rodapé ---------- */
 .rodape {
   padding: 2.25rem 0 3rem;
+  padding: 2.25rem 0 calc(3rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--linha);
 }
 
 .rodape-grade {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.4rem, 4vw, 2rem);
   justify-items: center;
   text-align: center;
+}
+
+.rodape-grade > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rodape-logo {
   width: min(440px, 88vw);
   height: auto;
+  object-fit: contain;
 }
 
 .rodape-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.6rem 2rem;
+  gap: 0.6rem clamp(1rem, 4vw, 2rem);
+  max-width: 100%;
   color: var(--cinza);
+}
+
+.rodape-links > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .rodape-links a {
@@ -912,10 +1031,14 @@ a {
 
 .rodape-credito {
   margin: 0;
+  max-width: 100%;
   color: rgba(184, 176, 164, 0.75);
   font-size: 0.85rem;
+  line-height: 1.7;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 /* ---------- Movimento reduzido: menos, não zero ---------- */
@@ -941,7 +1064,7 @@ a {
     transition-delay: 0ms;
   }
 
-  .revela-imagem {
+  .revela-imagem img {
     clip-path: none;
     transition: opacity 240ms ease;
   }
@@ -971,6 +1094,7 @@ a {
   color: var(--marfim);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--dur-ui) ease;
 }
 
@@ -990,6 +1114,7 @@ a {
 
 .menu-botao {
   display: none;
+  flex: none;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
@@ -1037,7 +1162,21 @@ a {
   }
 }
 
-@media (max-width: 860px) {
+@media (min-width: 981px) and (max-width: 1100px) {
+  .menu {
+    gap: 1.5rem;
+  }
+
+  .menu a {
+    font-size: 0.95rem;
+  }
+
+  .menu a.menu-agendar {
+    padding: 0.55rem 1.2rem;
+  }
+}
+
+@media (max-width: 980px) {
   .menu-botao {
     display: flex;
   }
@@ -1050,6 +1189,10 @@ a {
     flex-direction: column;
     align-items: stretch;
     gap: 0.25rem;
+    max-height: calc(100vh - 5.5rem);
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 1rem;
     border: 1px solid var(--linha);
     border-radius: 18px;
@@ -1072,12 +1215,16 @@ a {
   }
 
   .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 1.1rem 1.2rem;
     border-radius: 14px;
     font-size: 1.3rem;
   }
 
   .menu a.menu-agendar {
+    justify-content: center;
     margin-top: 0.75rem;
     padding: 1.15rem 1.2rem;
     font-size: 1.2rem;
@@ -1088,15 +1235,20 @@ a {
 /* ---------- Sobre: legenda e Instagram ---------- */
 .sobre-foto figcaption {
   margin-top: 0.9rem;
+  padding: 0 0.45rem 0.75rem;
   color: var(--cinza);
   font-size: 0.95rem;
+  line-height: 1.45;
   letter-spacing: 0.06em;
+  overflow-wrap: break-word;
 }
 
 .instagram {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
+  max-width: 100%;
   padding: 0.8rem 1.6rem 0.8rem 1.1rem;
   border: 1px solid var(--dourado);
   border-radius: var(--raio-botao);
@@ -1108,9 +1260,15 @@ a {
               color var(--dur-ui) ease;
 }
 
+.instagram span {
+  overflow-wrap: anywhere;
+}
+
 .instagram svg {
-  width: 26px;
-  height: 26px;
+  flex: none;
+  width: clamp(22px, 5vw, 26px);
+  height: auto;
+  aspect-ratio: 1 / 1;
   fill: currentColor;
 }
 
@@ -1135,8 +1293,11 @@ a {
 /* ---------- Rodapé: crédito e desenvolvimento ---------- */
 .rodape-desenvolvimento {
   margin: 0;
+  max-width: 100%;
   color: var(--cinza);
   font-size: 0.88rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .rodape-desenvolvimento a {
@@ -1164,9 +1325,34 @@ a {
   outline-offset: -1px;
 }
 .card-sem-imagem img {
-  width: 72px;
-  height: 72px;
-  aspect-ratio: auto;
+  width: clamp(56px, 16vw, 72px);
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   opacity: 0.85;
+}
+
+/* ---------- Telas pequenas (320px–380px) ---------- */
+@media (max-width: 380px) {
+  .hero-titulo {
+    letter-spacing: 0.04em;
+  }
+
+  .hero-horario {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+
+  .card-corpo h3 {
+    font-size: 1.04rem;
+  }
+
+  .selo {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.84rem;
+  }
+
+  .rodape-credito {
+    letter-spacing: 0.08em;
+  }
 }
