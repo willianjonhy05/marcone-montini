@@ -7,5 +7,6 @@ export default function robots() {
       allow: "/",
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

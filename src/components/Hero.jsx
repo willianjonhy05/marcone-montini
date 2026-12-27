@@ -68,7 +68,7 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           disablePictureInPicture
           poster="/pacotes-assets/imagens/hero-massagem.jpg"
         >
@@ -87,6 +87,18 @@ export default function Hero() {
           Recuperação&nbsp;&nbsp;•&nbsp;&nbsp;Relaxamento&nbsp;&nbsp;•&nbsp;&nbsp;Performance
         </p>
         <h1 className="hero-titulo entra" style={{ "--atraso": "70ms" }}>
+          <span
+            style={{
+              position: "absolute",
+              width: "1px",
+              height: "1px",
+              overflow: "hidden",
+              clip: "rect(0 0 0 0)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Massoterapia em Teresina — Marcone Montini.{" "}
+          </span>
           Desacelere.
         </h1>
         <p className="hero-assinatura entra" style={{ "--atraso": "140ms" }}>

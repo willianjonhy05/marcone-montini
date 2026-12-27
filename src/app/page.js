@@ -18,34 +18,56 @@ export default async function HomePage() {
   const categorias = agruparPorCategoria(servicos);
   const apiForaDoAr = !profissionalApi && servicos.length === 0;
 
+  const precos = servicos.map((s) => Number(s.preco)).filter(Number.isFinite);
+  const telefoneDigitos = String(profissional.whatsapp_contato || "").replace(/\D/g, "");
+  const rua = String(profissional.endereco || "")
+    .replace(/,\s*Teresina\s*\/\s*PI\s*$/i, "")
+    .trim();
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HealthAndBeautyBusiness",
+    "@id": `${SITE_URL}/#negocio`,
     name: `${profissional.nome_profissional} — Massoterapia`,
     description:
       "Massagem relaxante, ventosaterapia, liberação miofascial, quiropraxia e Head Spa no Horto, em Teresina-PI. Atendimento com hora marcada pelo sistema de agendamento online.",
     slogan: "Desacelere. Seu corpo merece.",
-    url: SITE_URL,
-    image: profissional.foto_url,
-    telephone: profissional.whatsapp_contato,
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/pacotes-assets/imagens/og-image.jpg`,
+    logo: `${SITE_URL}/pacotes-assets/logo/logo-monograma-fundo-grafite.png`,
+    telephone: telefoneDigitos ? `+55${telefoneDigitos.replace(/^55/, "")}` : undefined,
+    priceRange: precos.length
+      ? `R$ ${Math.min(...precos).toFixed(0)}–R$ ${Math.max(...precos).toFixed(0)}`
+      : undefined,
+    currenciesAccepted: "BRL",
     address: {
       "@type": "PostalAddress",
-      streetAddress: profissional.endereco,
+      streetAddress: rua,
       addressLocality: "Teresina",
       addressRegion: "PI",
       addressCountry: "BR",
     },
+    areaServed: { "@type": "City", name: "Teresina" },
     sameAs: [profissional.instagram_url].filter(Boolean),
     hasMap: profissional.google_maps_url,
     potentialAction: {
       "@type": "ReserveAction",
-      target: AGENDAMENTO_URL,
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: AGENDAMENTO_URL,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
       name: "Agendar horário",
     },
     makesOffer: servicos.map((s) => ({
       "@type": "Offer",
       price: s.preco,
       priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+      url: AGENDAMENTO_URL,
       itemOffered: { "@type": "Service", name: s.nome, description: s.descricao },
     })),
   };

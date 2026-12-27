@@ -22,10 +22,10 @@ export default function ServiceSection({ id, tituloId, titulo, subtitulo, catego
               {servico.imagem_url ? (
                 <Image
                   src={servico.imagem_url}
-                  alt={servico.nome}
+                  alt={`${servico.nome} — massoterapia no espaço Marcone Montini, Teresina`}
                   width={800}
                   height={600}
-                  sizes="(max-width: 760px) 100vw, 360px"
+                  sizes="(max-width: 719px) calc(100vw - 2rem), (max-width: 1023px) 45vw, 365px"
                 />
               ) : (
                 <div className="card-sem-imagem" aria-hidden="true">
